@@ -8,12 +8,13 @@ import type { HeaderTranslations } from "../types/header.types";
 /**
  * @description Define las propiedades de la vista de navegacion del Header.
  * @author Steveen Cues
- * @version 1.1.0
+ * @version 1.2.0
  */
 interface HeaderNavigationProps {
   readonly items: readonly NavigationItem[];
   readonly showNavigation: boolean;
   readonly translations: HeaderTranslations | undefined;
+  readonly activeHref: string | undefined;
 }
 
 /**
@@ -34,14 +35,16 @@ export interface HeaderNavigationResult {
  * @param props.items Elementos de navegacion configurados.
  * @param props.showNavigation Indica si la navegacion esta visible.
  * @param props.translations Claves de traduccion configuradas.
+ * @param props.activeHref Href del enlace marcado como activo.
  * @returns Navegacion de escritorio y movil o null.
  * @author Steveen Cues
- * @version 1.1.0
+ * @version 1.2.0
  */
 export function useHeaderNavigation({
   items,
   showNavigation,
   translations,
+  activeHref,
 }: HeaderNavigationProps): HeaderNavigationResult {
   const { t } = useLanguage();
   const labels = translateHeaderLabels(translations, t);
@@ -51,13 +54,18 @@ export function useHeaderNavigation({
   }
 
   const desktop: JSX.Element = (
-    <div className="hidden md:flex">
-      <Navigation items={items} ariaLabel={labels.navigationLabel} />
+    <div className="hidden xl:flex">
+      <Navigation
+        activeHref={activeHref}
+        items={items}
+        ariaLabel={labels.navigationLabel}
+      />
     </div>
   );
 
   const mobile: JSX.Element = (
     <Navigation
+      activeHref={activeHref}
       items={items}
       ariaLabel={labels.navigationLabel}
       orientation="vertical"

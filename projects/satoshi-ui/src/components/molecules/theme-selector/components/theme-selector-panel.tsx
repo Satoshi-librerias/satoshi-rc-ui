@@ -33,15 +33,22 @@ export const ThemeSelectorPanel: FC<ThemeSelectorPanelProps> = ({
   return (
     <div
       className={`
-        absolute z-50 flex min-h-0 w-[min(20rem,calc(100vw-2rem))] flex-col
-        overflow-hidden rounded-2xl border border-base-300
+        absolute z-50 flex min-h-0 w-[min(20rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] flex-col
+        overflow-hidden rounded-2xl border border-base-content/20
         bg-base-100 text-base-content shadow-xl
         ${verticalClass} ${horizontalClass}
         ${openUpwards ? "mb-2" : "mt-2"}
       `}
-      style={{ maxHeight: placement.maxHeight }}
+      style={{
+        maxHeight: placement.maxHeight,
+        maxWidth: "calc(100vw - 2rem)",
+        transform:
+          placement.clampedOffset > 0
+            ? `translateX(${placement.horizontal === "left" ? "-" : ""}${placement.clampedOffset}px)`
+            : undefined,
+      }}
     >
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-base-300 p-3">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-base-content/20 p-3">
         <p className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
           {translations.title}
         </p>

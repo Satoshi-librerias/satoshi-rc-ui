@@ -10,13 +10,15 @@ import type { LanguageSelectorProps } from "../types";
 /**
  * @description Permite buscar y seleccionar idiomas disponibles. Los textos
  * accesibles se resuelven con el contexto de traduccion y son configurables
- * mediante la propiedad translations.
+ * mediante la propiedad translations. En modo compacto el activador muestra
+ * solo el icono.
  * @author Steveen Cues
- * @version 1.2.0
+ * @version 1.3.0
  */
 export const LanguageSelector: FC<LanguageSelectorProps> = ({
   className = "",
   translations,
+  compact = false,
 }): JSX.Element => {
   const {
     language,
@@ -44,13 +46,14 @@ export const LanguageSelector: FC<LanguageSelectorProps> = ({
     >
       <LanguageSelectorTrigger
         ariaLabel={messages.select}
+        compact={compact}
         isOpen={isOpen}
         language={language}
         onClick={toggleSelector}
       />
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-full min-w-0 rounded-box border border-base-300 bg-base-100 p-2 text-base-content shadow-xl sm:min-w-64">
+        <div className="absolute right-0 z-50 mt-2 w-[min(16rem,calc(100vw-2rem))] rounded-box border border-base-content/20 bg-base-100 p-2 text-base-content shadow-xl">
           {hasSearch && (
             <div className="p-1">
               <LanguageSelectorSearch

@@ -20,3 +20,6 @@ export * from "./accordion-item";
 export * from "./list-item";
 export * from "./guided-tour";
 export * from "./privacy-consent";
+export * from "./feature-card";
+export * from "./action-link";
+export * from "./social-links";

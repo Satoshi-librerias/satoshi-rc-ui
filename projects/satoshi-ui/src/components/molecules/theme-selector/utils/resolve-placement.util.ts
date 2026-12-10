@@ -79,18 +79,30 @@ export const resolveThemeSelectorPlacement = ({
     MAX_PANEL_WIDTH,
     viewport.width - VIEWPORT_MARGIN - VIEWPORT_MARGIN,
   );
-  const overflowWhenRightAligned = Math.max(0, panelWidth - container.right);
-  const overflowWhenLeftAligned = Math.max(
+  const overflowWhenRightAligned = Math.max(
     0,
     container.left + panelWidth - viewport.width,
   );
-  const alignLeft =
-    overflowWhenRightAligned > 0 &&
-    overflowWhenLeftAligned <= overflowWhenRightAligned;
+  const overflowWhenLeftAligned = Math.max(0, panelWidth - container.right);
+  const alignLeft = overflowWhenRightAligned > overflowWhenLeftAligned;
+  const horizontal = alignLeft ? "left" : "right";
+  const clampedOffset =
+    horizontal === "left"
+      ? Math.max(
+          0,
+          container.left + panelWidth - (viewport.width - VIEWPORT_MARGIN),
+        )
+      : Math.max(0, panelWidth - container.right + VIEWPORT_MARGIN);
+  const maxShift =
+    horizontal === "left"
+      ? container.left - VIEWPORT_MARGIN
+      : viewport.width - VIEWPORT_MARGIN - container.right;
+  const safeOffset = Math.min(clampedOffset, Math.max(0, maxShift));
 
   return {
     vertical: openUpwards ? "top" : "bottom",
-    horizontal: alignLeft ? "left" : "right",
+    horizontal,
     maxHeight,
+    clampedOffset: safeOffset,
   };
 };

@@ -4,16 +4,23 @@ import type { HeaderPosition } from "../types/header-layout.types";
 /**
  * @description Define las alturas aproximadas del Header por breakpoint.
  * Las clases completas se declaran como literales para que el escaneo
- * estatico de Tailwind las genere en el CSS final.
+ * estatico de Tailwind las genere en el CSS final. Las alturas cubren la
+ * barra con su padding interno (px-4 py-4 sm:py-6) y logo de 68px.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 1.3.0
  */
 const HEADER_SPACER_HEIGHTS: Record<
   "compact" | "regular",
   Record<"mobile" | "desktop", string>
 > = {
-  compact: { mobile: "h-16 md:h-20", desktop: "h-16 md:h-20" },
-  regular: { mobile: "h-20 md:h-24", desktop: "h-20 md:h-24" },
+  compact: {
+    mobile: "h-[77px] md:h-[117px]",
+    desktop: "h-[77px] md:h-[117px]",
+  },
+  regular: {
+    mobile: "h-[77px] md:h-[117px]",
+    desktop: "h-[77px] md:h-[117px]",
+  },
 };
 
 /**

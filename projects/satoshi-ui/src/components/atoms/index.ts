@@ -14,6 +14,7 @@ export * from "./logo";
 export * from "./progress";
 export * from "./radio";
 export * from "./skeleton";
+export * from "./social-icon";
 export * from "./spinner";
 export * from "./switch";
 export * from "./textarea";
