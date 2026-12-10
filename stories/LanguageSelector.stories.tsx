@@ -7,7 +7,7 @@ import { LanguageSelector } from "@components";
  * @version 1.0.0
  */
 const meta = {
-  title: "Presentation/LanguageSelector",
+  title: "Moleculas/LanguageSelector",
   component: LanguageSelector,
   parameters: {
     layout: "centered",

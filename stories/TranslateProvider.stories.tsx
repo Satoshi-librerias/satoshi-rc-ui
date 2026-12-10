@@ -8,7 +8,7 @@ import { useLanguage } from "@libs";
  * @version 1.0.0
  */
 const meta = {
-  title: "Aplicacion/TranslateProvider",
+  title: "Libs/Providers/TranslateProvider",
   parameters: {
     layout: "centered",
   },
