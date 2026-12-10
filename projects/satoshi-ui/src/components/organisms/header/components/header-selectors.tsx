@@ -27,10 +27,10 @@ export interface HeaderSelectorsProps {
 
 /**
  * @description Agrupa los selectores de tema e idioma con acciones extra.
- * En la variante compacta usa anchos reducidos para caber junto al logo
- * en la barra movil y reserva las acciones extra para el panel.
+ * En la variante compacta los activadores muestran el texto desde sm y
+ * solo el icono en movil para caber junto al logo en la barra.
  * @author Steveen Cues
- * @version 2.0.0
+ * @version 2.1.0
  */
 export const HeaderSelectors: FC<HeaderSelectorsProps> = ({
   showThemeSelector,
@@ -43,14 +43,14 @@ export const HeaderSelectors: FC<HeaderSelectorsProps> = ({
     return (
       <div className="flex min-w-0 items-center gap-1">
         {showThemeSelector && (
-          <div className="w-20 min-w-0 sm:w-28 md:w-32">
-            <ThemeSelector showDescriptions={false} />
+          <div className="w-11 min-w-0 sm:w-40 md:w-40">
+            <ThemeSelector compact={true} showDescriptions={false} />
           </div>
         )}
 
         {showLanguageSelector && (
-          <div className="w-20 min-w-0 sm:w-24 md:w-28">
-            <LanguageSelector />
+          <div className="w-11 min-w-0 sm:w-40 md:w-40">
+            <LanguageSelector compact={true} />
           </div>
         )}
       </div>

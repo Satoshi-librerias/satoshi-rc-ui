@@ -14,23 +14,25 @@ export interface LanguageSelectorTranslations {
 /**
  * @description Define las propiedades del selector de idiomas.
  * @author Steveen Cues
- * @version 1.1.0
+ * @version 1.2.0
  */
 export interface LanguageSelectorProps {
   readonly className?: string;
   readonly translations?: LanguageSelectorTranslations;
+  readonly compact?: boolean;
 }
 
 /**
  * @description Define las propiedades del activador del selector.
  * @author Steveen Cues
- * @version 1.1.0
+ * @version 1.2.0
  */
 export interface LanguageSelectorTriggerProps {
   readonly language: string;
   readonly isOpen: boolean;
   readonly onClick: () => void;
   readonly ariaLabel: string;
+  readonly compact?: boolean;
 }
 
 /**

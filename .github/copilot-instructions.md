@@ -37,7 +37,9 @@ paso; actualizalo tras cada avance y al reanudar lee las notas, no reexplores.
 2. Valida siempre: compila, prueba o ejecuta el camino minimo de tu cambio.
 3. Si algo no funciona, prueba una alternativa antes de declararlo imposible.
 4. Nunca ejecutes `git commit` ni `git push`: deja los cambios en el working
-   tree para que el humano revise y confirme.
+   tree para que el humano revise y confirme. Si piden mensaje, proponlo en
+   Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`,
+   `test:`), ASCII sin diacriticos, sin secretos.
 
 ## Arquitectura y convenciones (projects/satoshi-ui)
 
@@ -59,6 +61,13 @@ centralizadas en la skill `react-library-architecture`; direccion
 - Pruebas unitarias centralizadas en `projects/satoshi-ui/test/` (`*.test.tsx`
   espejando `src/`); sin ellas no esta terminada. Importan desde `@libs` /
   `@components` y usan `@test/*` para recursos de testing.
+- **Toda componente nuevo o modificado requiere su prueba unitaria propia**; la
+  prueba debe cubrir comportamiento visible, estados y ramas relevantes.
+- Cambios de seguridad o rendimiento requieren ejecutar `npm run test:security`,
+  `npm run test:performance` y `npm run audit:security`. Mantener 100% de
+  cobertura y presupuestos explicitos de carga/rerender.
+- Usa la skill local `quality-assurance` para trabajos de seguridad,
+  rendimiento, carga, dependencias y pruebas de componentes.
 - JSDoc en espanol sin caracteres especiales (`@description`, `@param`,
   `@returns`, `@version`, `@author`); lo valida ESLint (`jsdoc/*`).
 
@@ -67,11 +76,11 @@ centralizadas en la skill `react-library-architecture`; direccion
 `npm test` (Vitest, jsdom), `npm run lint`, `npm run format:check`,
 `npm run build:lib`, `npm run build` y `npm run build:storybook`.
 
-## Commits
+## Dependencias
 
-El agente nunca confirma: sin `git commit` ni `git push`; el humano revisa y
-confirma. Si piden mensaje, proponlo en Conventional Commits (`feat:`, `fix:`,
-`docs:`, `chore:`, `refactor:`, `test:`), ASCII sin diacriticos, sin secretos.
+Instala con `npm install`, nunca con `npm ci`: el repo no versiona
+`package-lock.json` (esta en `.gitignore`), por lo que `npm ci` falla sin
+lockfile. Nunca commites ni regeneres `package-lock.json`.
 
 ## Adopcion
 

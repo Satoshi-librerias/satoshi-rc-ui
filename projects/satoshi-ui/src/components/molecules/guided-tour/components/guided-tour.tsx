@@ -16,6 +16,22 @@ interface SavedOutline {
   readonly zIndex: string;
 }
 
+interface TargetBounds {
+  readonly bottom: number;
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly viewportHeight: number;
+  readonly viewportWidth: number;
+}
+
+interface BackdropRegion {
+  readonly height: number;
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+}
+
 const TOUR_BACKDROP_CLASS = "fixed inset-0 z-[80]";
 
 interface GuidedTourDialogProps {
@@ -26,6 +42,10 @@ interface GuidedTourDialogProps {
   readonly onBack: () => void;
   readonly onNext: () => void;
   readonly onSkip: () => void;
+}
+
+interface GuidedTourOverlayProps extends GuidedTourDialogProps {
+  readonly targetBounds: TargetBounds | null;
 }
 
 /**
@@ -155,18 +175,87 @@ function GuidedTourDialog({
  * @param props Dialog properties forwarded to the dialog.
  * @returns Overlay ready to render.
  */
-function GuidedTourOverlay(props: GuidedTourDialogProps): JSX.Element {
+function GuidedTourOverlay({
+  targetBounds,
+  ...dialogProps
+}: GuidedTourOverlayProps): JSX.Element {
+  const backdropStyle = {
+    backgroundColor:
+      "color-mix(in srgb, var(--color-base-content) 45%, transparent)",
+  };
+
+  if (targetBounds === null) {
+    return (
+      <>
+        <div
+          aria-hidden="true"
+          className={TOUR_BACKDROP_CLASS}
+          style={backdropStyle}
+        />
+        <GuidedTourDialog {...dialogProps} />
+      </>
+    );
+  }
+
+  const left = Math.min(
+    Math.max(targetBounds.left, 0),
+    targetBounds.viewportWidth,
+  );
+  const right = Math.min(
+    Math.max(targetBounds.right, 0),
+    targetBounds.viewportWidth,
+  );
+  const top = Math.min(
+    Math.max(targetBounds.top, 0),
+    targetBounds.viewportHeight,
+  );
+  const bottom = Math.min(
+    Math.max(targetBounds.bottom, 0),
+    targetBounds.viewportHeight,
+  );
+  const middleHeight = Math.max(0, bottom - top);
+  const regions: readonly BackdropRegion[] = [
+    {
+      height: top,
+      left: 0,
+      top: 0,
+      width: targetBounds.viewportWidth,
+    },
+    {
+      height: targetBounds.viewportHeight - bottom,
+      left: 0,
+      top: bottom,
+      width: targetBounds.viewportWidth,
+    },
+    {
+      height: middleHeight,
+      left: 0,
+      top,
+      width: left,
+    },
+    {
+      height: middleHeight,
+      left: right,
+      top,
+      width: targetBounds.viewportWidth - right,
+    },
+  ];
+
   return (
     <>
-      <div
-        aria-hidden="true"
-        className={TOUR_BACKDROP_CLASS}
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--color-base-content) 45%, transparent)",
-        }}
-      />
-      <GuidedTourDialog {...props} />
+      {regions.map(
+        (region, index) =>
+          region.width > 0 &&
+          region.height > 0 && (
+            <div
+              aria-hidden="true"
+              className="fixed z-[80]"
+              key={index}
+              style={{ ...backdropStyle, ...region }}
+            />
+          ),
+      )}
+      <GuidedTourDialog {...dialogProps} />
     </>
   );
 }
@@ -182,13 +271,30 @@ function highlightTourTarget(
   step: GuidedTourStep,
   previousOutline: { current: SavedOutline | null },
   clearHighlight: () => void,
+  setTargetBounds: (bounds: TargetBounds | null) => void,
 ): (() => void) | void {
   const target = document.getElementById(step.targetId);
   if (target === null) {
+    setTargetBounds(null);
     return;
   }
 
-  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  const updateTargetBounds = (): void => {
+    const { bottom, left, right, top } = target.getBoundingClientRect();
+    setTargetBounds({
+      bottom,
+      left,
+      right,
+      top,
+      viewportHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
+    });
+  };
+
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  updateTargetBounds();
+  window.addEventListener("scroll", updateTargetBounds, true);
+  window.addEventListener("resize", updateTargetBounds);
   previousOutline.current = {
     element: target,
     outline: target.style.outline,
@@ -202,8 +308,13 @@ function highlightTourTarget(
   }
   target.style.zIndex = "81";
   target.style.outline = "3px solid var(--color-primary)";
-  target.style.outlineOffset = "6px";
-  return clearHighlight;
+  target.style.outlineOffset = "-3px";
+  return (): void => {
+    window.removeEventListener("scroll", updateTargetBounds, true);
+    window.removeEventListener("resize", updateTargetBounds);
+    setTargetBounds(null);
+    clearHighlight();
+  };
 }
 
 /**
@@ -235,6 +346,7 @@ export const GuidedTour: FC<GuidedTourProps> = ({
     getInitialTourOpen(storageKey, steps.length > 0),
   );
   const [activeStep, setActiveStep] = useState(0);
+  const [targetBounds, setTargetBounds] = useState<TargetBounds | null>(null);
   const previousOutline = useRef<SavedOutline | null>(null);
 
   const clearHighlight = useCallback((): void => {
@@ -270,6 +382,7 @@ export const GuidedTour: FC<GuidedTourProps> = ({
       step,
       previousOutline,
       clearHighlight,
+      setTargetBounds,
     );
 
     return (): void => {
@@ -323,6 +436,7 @@ export const GuidedTour: FC<GuidedTourProps> = ({
           onNext={handleNext}
           onSkip={markCompleted}
           step={step}
+          targetBounds={targetBounds}
           total={steps.length}
           translations={translations}
         />

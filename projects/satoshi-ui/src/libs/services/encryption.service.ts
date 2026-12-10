@@ -33,11 +33,11 @@ interface EncryptedPayload {
  * @version 2.0.0
  */
 async function deriveAesKey(secret: string): Promise<CryptoKey | undefined> {
-  const cryptoApi = getCryptoApi();
-
-  if (cryptoApi === undefined || secret.length === 0) {
+  if (secret.length === 0) {
     return undefined;
   }
+
+  const cryptoApi = requireCryptoApi();
 
   const digest = await cryptoApi.subtle.digest(
     SHA_256_ALGORITHM,
@@ -60,11 +60,7 @@ async function deriveAesKey(secret: string): Promise<CryptoKey | undefined> {
  * @version 2.0.0
  */
 function createInitializationVector(): Uint8Array<ArrayBuffer> {
-  const cryptoApi = getCryptoApi();
-
-  if (cryptoApi === undefined) {
-    throw new Error("Cryptographic API is unavailable.");
-  }
+  const cryptoApi = requireCryptoApi();
 
   return cryptoApi.getRandomValues(new Uint8Array(AES_GCM_IV_LENGTH));
 }

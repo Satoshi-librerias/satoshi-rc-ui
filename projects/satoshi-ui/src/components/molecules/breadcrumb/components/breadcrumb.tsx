@@ -1,5 +1,6 @@
 import { memo } from "react";
 import type { FC, JSX } from "react";
+import { sanitizeHref } from "@libs";
 import { getBreadcrumbClasses } from "../utils/get-breadcrumb-classes.util";
 import { BREADCRUMB_CURRENT_CLASS } from "../constants/breadcrumb.constants";
 import type { BreadcrumbProps } from "../types/breadcrumb.types";
@@ -32,7 +33,7 @@ const BreadcrumbView = memo(function BreadcrumbView({
           return (
             <li key={`${item.label}-${index.toString()}`}>
               {item.href !== undefined && !isLast ? (
-                <a href={item.href}>{item.label}</a>
+                <a href={sanitizeHref(item.href)}>{item.label}</a>
               ) : (
                 <span
                   aria-current={isLast ? "page" : undefined}

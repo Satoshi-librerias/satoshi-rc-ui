@@ -13,9 +13,10 @@ import type { ThemeSelectorProps } from "../types";
 
 /**
  * @description Permite buscar, visualizar y seleccionar temas disponibles.
- * Prioriza el tema seleccionado sin perder los demas temas filtrados.
+ * Prioriza el tema seleccionado sin perder los demas temas filtrados. En
+ * modo compacto el activador muestra solo el icono.
  * @author Steveen Cues
- * @version 3.6.0
+ * @version 3.7.0
  */
 export const ThemeSelector: FC<ThemeSelectorProps> = ({
   label = "theme.title",
@@ -23,6 +24,7 @@ export const ThemeSelector: FC<ThemeSelectorProps> = ({
   className = "",
   showDescriptions = true,
   translations,
+  compact = false,
 }): JSX.Element => {
   const { theme, themes, setTheme } = useTheme();
   const { t } = useLanguage();
@@ -53,6 +55,7 @@ export const ThemeSelector: FC<ThemeSelectorProps> = ({
   return (
     <div ref={containerRef} className={`relative min-w-0 ${className}`}>
       <ThemeSelectorTrigger
+        compact={compact}
         theme={theme}
         isOpen={isOpen}
         ariaLabel={messages.select}
