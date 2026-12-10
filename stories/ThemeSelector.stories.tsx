@@ -7,7 +7,7 @@ import { ThemeSelector } from "@components";
  * @version 1.0.0
  */
 const meta = {
-  title: "Presentation/ThemeSelector",
+  title: "Moleculas/ThemeSelector",
   component: ThemeSelector,
   parameters: {
     layout: "centered",

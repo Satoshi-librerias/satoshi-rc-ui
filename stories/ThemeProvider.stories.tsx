@@ -9,7 +9,7 @@ import { CUSTOM_STORY_THEME, STORY_THEMES } from "./fixtures";
  * @version 1.0.0
  */
 const meta = {
-  title: "Aplicacion/ThemeProvider",
+  title: "Libs/Providers/ThemeProvider",
   parameters: {
     layout: "centered",
   },
