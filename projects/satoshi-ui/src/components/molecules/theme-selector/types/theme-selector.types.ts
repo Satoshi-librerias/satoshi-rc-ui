@@ -34,7 +34,7 @@ export interface ThemeSelectorPanelTranslations {
 /**
  * @description Define las propiedades del selector de temas.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 1.1.0
  */
 export interface ThemeSelectorProps {
   readonly label?: string;
@@ -42,12 +42,13 @@ export interface ThemeSelectorProps {
   readonly className?: string;
   readonly showDescriptions?: boolean;
   readonly translations?: ThemeSelectorTranslations;
+  readonly compact?: boolean;
 }
 
 /**
  * @description Define las propiedades del boton que abre el selector.
  * @author Steveen Cues
- * @version 1.0.0
+ * @version 1.1.0
  */
 export interface ThemeSelectorTriggerProps {
   readonly theme: AppTheme;
@@ -55,6 +56,7 @@ export interface ThemeSelectorTriggerProps {
   readonly ariaLabel?: string;
   readonly selectedLabel?: string;
   readonly onToggle: () => void;
+  readonly compact?: boolean;
 }
 
 /**
@@ -71,12 +73,13 @@ export interface ThemeSelectorSearchProps {
 /**
  * @description Define la colocacion dinamica del panel desplegable.
  * @author Steveen Cues
- * @version 1.2.0
+ * @version 1.3.0
  */
 export interface ThemeSelectorPlacement {
   readonly vertical: "top" | "bottom";
   readonly horizontal: "left" | "right";
   readonly maxHeight: number;
+  readonly clampedOffset: number;
 }
 
 /**

@@ -92,3 +92,6 @@ projects/satoshi-ui/
 11. **Validation before closing a task**: `npm test`, `npm run lint`,
     `npm run format:check`, `npm run build:lib`, and `npm run build:storybook`
     for visual changes.
+12. **Dependencies install with `npm install`** (never `npm ci`): this repo does
+    not commit `package-lock.json` (it is gitignored), so `npm ci` fails without
+    a lockfile. Never commit, regenerate, or restore `package-lock.json`.

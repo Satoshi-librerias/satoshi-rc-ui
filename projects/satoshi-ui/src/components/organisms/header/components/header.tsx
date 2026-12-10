@@ -51,6 +51,7 @@ function renderBrand(logo: HeaderLogoConfig | undefined): JSX.Element | null {
       alt={logo.alt}
       height={logo.height}
       href={logo.href}
+      mobileSrc={logo.mobileSrc}
       src={logo.src}
       width={logo.width}
     />
@@ -332,6 +333,7 @@ export const Header: FC<HeaderProps> = (props): JSX.Element => {
     items: props.navigationItems ?? [],
     showNavigation: props.showNavigation ?? true,
     translations: props.translations,
+    activeHref: props.activeHref,
   });
 
   const isCompact = config.mobileSelectors === "compact";
@@ -395,7 +397,7 @@ export const Header: FC<HeaderProps> = (props): JSX.Element => {
         align="between"
         padding="md"
         gap="sm"
-        className="flex-nowrap"
+        className="flex-nowrap px-4 py-4 sm:px-4 sm:py-6"
       >
         {barContent}
 

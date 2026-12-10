@@ -12,6 +12,7 @@ import type {
  */
 export interface HeaderLogoConfig {
   readonly src: string;
+  readonly mobileSrc?: string;
   readonly alt: string;
   readonly href?: string;
   readonly width?: number;
@@ -46,6 +47,7 @@ export interface HeaderProps extends HeaderLayoutConfig {
   readonly showLanguageSelector?: boolean;
   readonly translations?: HeaderTranslations;
   readonly additionalActions?: React.ReactNode;
+  readonly activeHref?: string;
   readonly className?: string;
 }
 
